@@ -1,5 +1,6 @@
 .montazh/
 .matin/
+.psp/
 __pycache__/
 *.tmp.mp4
 .DS_Store

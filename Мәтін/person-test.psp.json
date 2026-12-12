@@ -1,0 +1,67 @@
+{
+ "engine": "premium-sales-pro",
+ "name": "person-test",
+ "lang": "ru",
+ "style": "auto",
+ "level": 5,
+ "source": {
+  "type": "video",
+  "path": "/tmp/claude-0/s/044338469043/scratchpad/person14.mp4"
+ },
+ "music": "auto",
+ "cta": {
+  "button": "Напишите в Direct",
+  "insta": null
+ },
+ "scenes": [
+  {
+   "role": "hook",
+   "text": "Три вещи, которые я не делаю ради извлечения прибыли.",
+   "head": "*3 ВЕЩИ*, КОТОРЫЕ Я НЕ ДЕЛАЮ",
+   "head_anim": "kinetic"
+  },
+  {
+   "role": "benefit",
+   "text": "Первое, я никогда не экономлю на качестве услуг.",
+   "head": "НЕ ЭКОНОМЛЮ НА *КАЧЕСТВЕ*",
+   "head_anim": "tracking"
+  },
+  {
+   "role": "benefit",
+   "text": "Я не выбираю дешевые материалы для увеличения маржи, наоборот, я вкладываюсь.",
+   "head": "НЕ *ДЕШЁВЫЕ* МАТЕРИАЛЫ",
+   "head_anim": "marker"
+  },
+  {
+   "role": "cta",
+   "text": "",
+   "head": "НАПИШИТЕ В DIRECT",
+   "tail": true
+  }
+ ],
+ "analysis": {
+  "niche": "consult",
+  "niche_name": "Эксперттік кеңес",
+  "audience": "нақты сұрағына жауап іздеп жүрген адамдар (болжам)",
+  "pains": [
+   "сенімді маманды таба алмайды (болжам)",
+   "интернеттегі ақпаратқа сенбейді (болжам)"
+  ],
+  "framework": "AIDA",
+  "structure": [
+   "Attention",
+   "Interest",
+   "Desire",
+   "Action"
+  ],
+  "roles": [
+   "hook",
+   "benefit",
+   "benefit"
+  ],
+  "missing": [
+   "дәлел/тәжірибе (proof) — мәтінде жоқ, ойдан қосылмайды",
+   "Instagram аты"
+  ]
+ }
+}

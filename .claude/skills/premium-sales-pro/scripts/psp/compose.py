@@ -221,7 +221,8 @@ class Director:
             g, ex = ROLE_DEFAULT.get(role, [("icon3d", {"name": "star"})])[0]
             out.insert(0, (ts["s"] + 0.1, g, dict(ex)))
         # решение после проблемы: галочка/список из фраз самого предложения
-        if role == "solution" and L >= 3 and "," in text and (ts["e"] - out[-1][0]) > 3.0:
+        # (с человеком в кадре список не ставим: сбоку от лица он слишком узкий и не читается)
+        if role == "solution" and L >= 3 and "," in text and (ts["e"] - out[-1][0]) > 3.0 and self.person is None:
             items = [p.strip(" .!") for p in text.split(",") if p.strip()]
             items = [shorten(x) for x in items][:3]
             out.append((out[-1][0] + max(1.6, (ts["e"] - out[-1][0]) / 2), "list", {"items": items, "w": 860}))

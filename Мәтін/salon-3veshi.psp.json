@@ -1,0 +1,200 @@
+{
+ "engine": "premium-sales-pro",
+ "name": "salon-3veshi",
+ "lang": "ru",
+ "style": "auto",
+ "level": 5,
+ "source": {
+  "type": "video",
+  "path": "Бастапқы/IMG_6249.mp4"
+ },
+ "music": "auto",
+ "cta": {
+  "button": "Записаться в Direct",
+  "insta": null,
+  "word": "ЗАПИСЬ"
+ },
+ "scenes": [
+  {
+   "role": "hook",
+   "text": "Три вещи, которые я не делаю ради извлечения прибыли.",
+   "head": "*3 ВЕЩИ*, КОТОРЫЕ Я НЕ ДЕЛАЮ",
+   "head_anim": "kinetic"
+  },
+  {
+   "role": "solution",
+   "text": "Первое, я никогда не экономлю на качестве услуг.",
+   "head": "1. НЕ ЭКОНОМЛЮ НА *КАЧЕСТВЕ*",
+   "head_anim": "tracking",
+   "visuals": [
+    {
+     "word": 6,
+     "g": "check"
+    }
+   ]
+  },
+  {
+   "role": "benefit",
+   "text": "Я не выбираю дешевые материалы для увеличения маржи, наоборот я вкладываюсь в повышение квалификации мастеров.",
+   "head": "ВКЛАДЫВАЮСЬ В *МАСТЕРОВ*",
+   "head_anim": "marker",
+   "visuals": [
+    {
+     "word": 3,
+     "g": "cross"
+    },
+    {
+     "word": 10,
+     "g": "icon3d",
+     "name": "user"
+    }
+   ]
+  },
+  {
+   "role": "benefit",
+   "text": "Особенно... в уровень сервиса.",
+   "head": "ОСОБЕННО — В *СЕРВИС*",
+   "head_anim": "word_by_word",
+   "visuals": [
+    {
+     "word": 0,
+     "g": "icon3d",
+     "name": "star"
+    }
+   ]
+  },
+  {
+   "role": "solution",
+   "text": "Я никогда не делаю скидки и не работаю на количество клиентов.",
+   "head": "2. *НИКАКИХ* СКИДОК",
+   "head_anim": "counter",
+   "visuals": [
+    {
+     "word": 4,
+     "g": "icon3d",
+     "name": "percent"
+    },
+    {
+     "word": 9,
+     "g": "cross"
+    }
+   ]
+  },
+  {
+   "role": "benefit",
+   "text": "Я хочу, чтобы клиенты выбирали нас не за скидки, а качество, сервис и доверие.",
+   "head": "КАЧЕСТВО, СЕРВИС, *ДОВЕРИЕ*",
+   "head_anim": "scale_in",
+   "visuals": [
+    {
+     "word": 10,
+     "g": "check"
+    },
+    {
+     "word": 13,
+     "g": "icon3d",
+     "name": "shield"
+    }
+   ]
+  },
+  {
+   "role": "solution",
+   "text": "И третье я никогда не ставлю прибыль выше своей репутации.",
+   "head": "3. *РЕПУТАЦИЯ* ВЫШЕ ПРИБЫЛИ",
+   "head_anim": "word_by_word",
+   "visuals": [
+    {
+     "word": 9,
+     "g": "icon3d",
+     "name": "star"
+    }
+   ]
+  },
+  {
+   "role": "benefit",
+   "text": "Я всегда выбираю долгосрочное доверие клиентов, а не сиюминутную выгоду.",
+   "head": "ДОЛГОСРОЧНОЕ *ДОВЕРИЕ*",
+   "head_anim": "scale_in",
+   "visuals": [
+    {
+     "word": 3,
+     "g": "icon3d",
+     "name": "clock"
+    }
+   ]
+  },
+  {
+   "role": "benefit",
+   "text": "Ведь настоящий бизнес это не только прибыль сегодня – это имя, которое ты создаешь годами.",
+   "head": "БИЗНЕС — ЭТО *ИМЯ*",
+   "head_anim": "marker",
+   "visuals": [
+    {
+     "word": 2,
+     "g": "icon3d",
+     "name": "target"
+    }
+   ]
+  },
+  {
+   "role": "benefit",
+   "text": "Я убеждена, когда ты создаешь настоящую ценность для клиента, прибыль становится закономерным результатом твоей работы.",
+   "head": "*ЦЕННОСТЬ* ДЛЯ КЛИЕНТА",
+   "head_anim": "scale_in",
+   "visuals": [
+    {
+     "word": 6,
+     "g": "icon3d",
+     "name": "gift"
+    },
+    {
+     "word": 9,
+     "g": "icon3d",
+     "name": "chart"
+    }
+   ]
+  },
+  {
+   "role": "cta",
+   "text": "",
+   "head": "ЗАПИСАТЬСЯ В DIRECT",
+   "tail": true
+  }
+ ],
+ "niche_hint": "beauty",
+ "analysis": {
+  "niche": "beauty",
+  "niche_name": "Сұлулық салоны",
+  "audience": "өзіне күтім жасайтын, сапа мен сервисті бағалайтын әйелдер (болжам)",
+  "pains": [
+   "арзан материалдан кейін нәтиже тез бұзылады (болжам)",
+   "шебер мен сервиске сенім жоқ (болжам)",
+   "жеңілдік қуып, сапасыз қызмет алып қалған (болжам)"
+  ],
+  "framework": "List (3 принципа) → CTA",
+  "structure": [
+   "Hook",
+   "Принцип 1",
+   "Принцип 2",
+   "Принцип 3",
+   "Итог",
+   "CTA"
+  ],
+  "roles": [
+   "hook",
+   "solution",
+   "benefit",
+   "benefit",
+   "solution",
+   "benefit",
+   "solution",
+   "benefit",
+   "benefit",
+   "benefit"
+  ],
+  "missing": [
+   "Instagram аты"
+  ]
+ },
+ "cover_title": "Пайда үшін жасамайтын 3 нәрсем"
+}

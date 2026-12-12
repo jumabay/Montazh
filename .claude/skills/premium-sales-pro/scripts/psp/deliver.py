@@ -46,8 +46,14 @@ def hooks(plan):
 def stories(plan):
     sc = plan["scenes"]
     cw = plan.get("cta", {}).get("word")
-    prob = next((clean(s["text"]) for s in sc if s.get("role") in ("problem", "agitate")), clean(sc[0]["text"]))
+    if plan.get("stories"):
+        return plan["stories"]
     sol = next((clean(s["text"]) for s in sc if s.get("role") == "solution"), "")
+    hook = clean(sc[0]["text"])
+    prob = next((clean(s["text"]) for s in sc if s.get("role") in ("problem", "agitate")), None)
+    if prob is None:     # нет «боли» в тексте — второй тезис, без повтора хука и 3-го слайда
+        prob = next((clean(s["text"]) for s in sc[1:] if s.get("text") and clean(s["text"]) not in (hook, sol)
+                     and s.get("role") in ("solution", "benefit")), hook)
     return [
         "1-слайд: «%s» + сауалнама стикері: «Иә» / «Әлі жоқ»" % clean(sc[0]["text"]),
         "2-слайд: «%s» + «Сұрақ қою» стикері" % prob,

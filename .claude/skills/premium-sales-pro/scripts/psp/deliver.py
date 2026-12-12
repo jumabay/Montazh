@@ -20,9 +20,13 @@ def clean(t):
 def caption(plan):
     sc = plan["scenes"]
     nk = plan.get("analysis", {}).get("niche", "consult")
+    if plan.get("caption"):           # описание, написанное Claude (например, казахское к русской речи)
+        return plan["caption"], plan.get("tags") or S.NICHES[nk]["tags"][:8]
     hook = clean(sc[0]["text"])
     body = [clean(s["text"]) for s in sc[1:-1]]
-    cta = clean(sc[-1]["text"]) if sc[-1].get("role") == "cta" else plan.get("cta", {}).get("button", "")
+    if sc[-1].get("tail"):
+        body = [clean(s["text"]) for s in sc[1:-1]]
+    cta = (clean(sc[-1]["text"]) if sc[-1].get("role") == "cta" else "") or plan.get("cta", {}).get("button", "")
     lines = ["❓ " + hook, ""]
     for b in body:
         lines.append(("✅ " if re.search(S.SOLUTION_RE, b.lower()) else "▪️ ") + b)
@@ -57,9 +61,19 @@ def cover(rend, plan, path, t=None):
     from PIL import Image
     tl = rend.tl
     sc0 = tl["scenes"][0]
-    t = t if t is not None else min(sc0["speech_e"], sc0["s"] + 1.6)
-    fr = rend.frame(t).copy()
-    fr = (fr.astype(np.float32) * 0.55).astype(np.uint8)
+    t = t if t is not None else plan.get("cover_t", min(sc0["speech_e"], sc0["s"] + 1.6))
+    person = getattr(rend, "person", None)
+    if person is not None:
+        # чистый кадр человека без надписей; затемняем только фон, лицо остаётся как есть
+        i = person.idx(t)
+        fr = person._read(i).copy()
+        a = __import__("cv2").resize(person.alpha[i].astype(np.float32) / 255.0, (C.W, C.H))[:, :, None]
+        fr = (fr.astype(np.float32) * (0.5 + 0.5 * a)).astype(np.uint8)
+        f = person.face(t)
+    else:
+        fr = rend.frame(t).copy()
+        fr = (fr.astype(np.float32) * 0.55).astype(np.uint8)
+        f = None
     title = plan.get("cover_title") or plan["scenes"][0].get("head") or clean(plan["scenes"][0]["text"])
     from .text_fx import Block
     st = rend.st
@@ -68,12 +82,15 @@ def cover(rend, plan, path, t=None):
         words[-1] = "*%s*" % words[-1]
     b = Block(" ".join(words), "black", 120, 900, 3, "#FFFFFF", st["accent"], 0, 16, True)
     y = 760
+    if f is not None:                  # заголовок над головой, никогда на лице
+        head_top = person.head_top(f)
+        y = int(C.clamp(head_top - 40 - b.h / 2 - 40, C.SAFE_T + b.h / 2 + 60, 760))
     Mo.glass_panel(fr, 540 - b.w / 2 - 50, y - b.h / 2 - 40, 540 + b.w / 2 + 50, y + b.h / 2 + 40, 44, "#0B1220", 1.2)
     C.blend_c(fr, b.sprite(), 540, y)
     sub = plan.get("cover_sub") or plan.get("analysis", {}).get("niche_name", "")
     if sub:
         s2 = C.text_sprite(sub.upper(), "xbold", 46, st["accent"], 0, "#000000", 8, tracking=4)
-        C.blend_c(fr, s2, 540, y + b.h / 2 + 110)
+        C.blend_c(fr, s2, 540, (y - b.h / 2 - 90) if f is not None else (y + b.h / 2 + 110))
     Image.fromarray(fr).save(path)
     return path
 

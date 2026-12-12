@@ -300,6 +300,17 @@ def cmd_render(a):
     print("ПАКЕТ: обложка %s | SRT %s | описание/хуки/Stories %s" % (pk["cover"], pk["srt"], pk["md"]))
 
 
+def cmd_package(a):
+    """пересобрать обложку, SRT и пакет описания к готовому видео (без рендера)"""
+    from psp import core as C, deliver
+    plan, wd = plan_paths(a.plan)
+    rend, tl, st, person = build(plan, wd)
+    words = [w for sc in tl["scenes"] for w in sc["words"]]
+    sb = os.path.join(C.DIRS["sketch"], plan["name"] + "_раскадровка.jpg")
+    pk = deliver.package(rend, plan, a.video, words, sb if os.path.exists(sb) else None)
+    print("ПАКЕТ: обложка %s | SRT %s | описание/хуки/Stories %s" % (pk["cover"], pk["srt"], pk["md"]))
+
+
 def cmd_qa(a):
     from psp import core as C, qa
     plan, wd = plan_paths(a.plan)
@@ -374,12 +385,15 @@ def main():
     p = sp.add_parser("qa")
     p.add_argument("plan")
     p.add_argument("video")
+    p = sp.add_parser("package")
+    p.add_argument("plan")
+    p.add_argument("video")
     p = sp.add_parser("catalog")
     p.add_argument("--style", default="auto")
     p.add_argument("--out", default="Раскадровка/каталог")
     a = ap.parse_args()
     {"check": cmd_check, "setup": cmd_setup, "styles": cmd_styles, "new": cmd_new, "voice": cmd_voice,
-     "storyboard": cmd_storyboard, "render": cmd_render, "qa": cmd_qa, "catalog": cmd_catalog}[a.cmd](a)
+     "storyboard": cmd_storyboard, "render": cmd_render, "qa": cmd_qa, "package": cmd_package, "catalog": cmd_catalog}[a.cmd](a)
 
 
 if __name__ == "__main__":

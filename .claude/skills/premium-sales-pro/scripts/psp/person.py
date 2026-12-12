@@ -178,6 +178,10 @@ class Person:
         chin = float(np.median([f[3] for f in self.faces]))
         return int(C.clamp(max(C.SUB_CY, chin + 150), C.SUB_Y0 + 40, 1250))
 
+    def sub_clear(self, t0, t1):
+        fs = self.faces[self.idx(t0):self.idx(t1) + 1] or [self.face(t0)]
+        return float(max(f[3] + 0.08 * (f[3] - f[1]) for f in fs))
+
     def behind_head_y(self, t0, t1, h=160, lh=160):
         """центр заголовка: голова (по самой высокой точке за сцену) закрывает только низ последней строки"""
         fs = self.faces[self.idx(t0):self.idx(t1) + 1] or [self.face(t0)]
@@ -199,12 +203,16 @@ class Person:
             return {"x": x, "y": cy + fw * 0.6, "fit": (max(180, max(left_free, right_free)), 460), "layer": "front"}
         slot = getattr(self, "_slot", 0)
         self._slot = slot + 1
-        if slot % 2 == 0 and max(left_free, right_free) >= 200:
+        # человек наклонился → субтитр опускается ниже подбородка и занимает нижний слот: графику — вбок
+        sub_low = self.sub_clear(spec.get("s", t0), spec.get("e", t0 + 2)) > self.sub_y() - 125
+        if (slot % 2 == 0 or sub_low) and max(left_free, right_free) >= 200:
             side = "right" if right_free >= left_free else "left"
             free = max(left_free, right_free)
             x = (f[2] + 40 + C.SAFE_R) / 2 if side == "right" else (C.SAFE_L + f[0] - 40) / 2
             return {"x": x, "y": cy, "fit": (free, 380), "layer": "front",
                     "enter": "slide_right" if side == "right" else "slide_left"}
+        if sub_low:
+            return {"x": 540, "y": 1462, "fit": (700, 150), "layer": "front", "enter": "slide_up"}
         return {"x": 540, "y": 1385, "fit": (820, 210), "layer": "front", "enter": "slide_up"}
 
     def _read(self, i):

@@ -357,6 +357,8 @@ class Renderer:
         self.bg = Background(style)
         self.ctx = Ctx(style)
         self.subs = Subs(director.words, style, C.SUB_CY if not person else person.sub_y())
+        if person is not None:
+            self.subs.clear = person.sub_clear
         self.dur = tl["dur"]
         self.log = C.LayoutLog()
         self.by_scene = {}

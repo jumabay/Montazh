@@ -56,6 +56,8 @@ class Subs:
         self.cy = cy
         self.size = size
         self.layouts = {}
+        self.clear = None        # fn(t0, t1) → ниже какой y должен начинаться субтитр (подбородок человека)
+        self._cy = {}
 
     def layout(self, i):
         if i in self.layouts:
@@ -90,6 +92,12 @@ class Subs:
         ch = self.ch[i]
         items, size, lh, nl = self.layout(i)
         st = self.st
+        if self.clear is not None:          # человек наклонился — субтитр уходит ниже подбородка, не на рот
+            if i not in self._cy:
+                top = cy - (nl * lh) / 2 - 16
+                need = self.clear(ch["s"] - 0.05, ch["e"])
+                self._cy[i] = min(1340, cy + max(0, need - top))
+            cy = self._cy[i]
         a = C.out_cubic((t - ch["s"] + 0.05) / 0.18) * C.clamp((ch["e"] - t) / 0.12, 0, 1)
         dy = (1 - C.out_cubic((t - ch["s"] + 0.05) / 0.22)) * 22
         y0 = cy - (nl * lh) / 2 + lh / 2 + dy

@@ -70,6 +70,7 @@ public class MainActivity extends Activity {
         button("Сохранить", new Runnable() { public void run() { save(); toast("Сохранено"); }});
 
         head("3. Проверить цену вручную");
+        text("Цена Яндекса примерная: она может измениться из-за спроса и наличия свободных машин.");
         final EditText from = plain("Откуда"), to = plain("Куда");
         final TextView out = text("");
         button("Узнать цену", new Runnable() { public void run() {
@@ -136,7 +137,8 @@ public class MainActivity extends Activity {
     }
 
     private void field(String key, String hint, int type) {
-        EditText e = plain(hint);
+        text(hint);
+        EditText e = plain("");
         e.setInputType(type);
         e.setText(p.getString(key, ""));
         fields.put(key, e);

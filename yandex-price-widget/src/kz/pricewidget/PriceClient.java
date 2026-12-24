@@ -90,7 +90,10 @@ final class PriceClient {
             if (code == 429) throw new UserError("Превышен лимит запросов к Яндексу");
             if (code == 204) throw new UserError("Яндекс не даёт цену для этого маршрута");
             if (code != 200) throw new UserError("Яндекс ответил ошибкой " + code);
-            JSONObject j = new JSONObject(read(h.getInputStream()));
+            String body = read(h.getInputStream()).trim();
+            // По документации пустой ответ 200 = тариф не поддерживается в этом регионе.
+            if (body.isEmpty()) throw new UserError("Этот тариф недоступен в вашем регионе");
+            JSONObject j = new JSONObject(body);
             JSONArray opts = j.optJSONArray("options");
             JSONObject o = opts == null ? null : opts.optJSONObject(0);
             double price = o == null ? 0 : o.optDouble("price", 0);

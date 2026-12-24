@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Цена Go</string>
+    <string name="service_desc">Читает карточку заказа только в приложении Яндекс Про и показывает рядом цену поездки. Ничего не нажимает и не открывает.</string>
+</resources>
